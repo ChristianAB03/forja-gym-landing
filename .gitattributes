@@ -1,0 +1,13 @@
+# Normaliza finales de línea: el repo guarda LF, cada quien trabaja con los
+# de su SO. Evita que Windows meta CRLF y ensucie los diffs.
+* text=auto eol=lf
+
+# Binarios: git no debe tocarlos.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.woff binary
+*.woff2 binary

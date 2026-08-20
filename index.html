@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A09" />
+    <title>Forja Gym Fitness Center — Barranquilla, Atlántico</title>
+    <meta
+      name="description"
+      content="Demostración de portafolio: landing para un gimnasio ficticio en Barranquilla, Atlántico. Musculación, cardio y entrenamiento funcional."
+    />
+
+    <!-- Favicon inline: evita un 404 sin necesidad de carpeta public/.
+         Es un monograma tipográfico, no el logotipo del cliente. -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0a09'/%3E%3Ctext x='32' y='45' font-family='Arial Black, Arial, sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%23ff7a1a'%3EFG%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="canonical" href="https://forja-gym.example.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="Forja Gym Fitness Center" />
+    <meta property="og:url" content="https://forja-gym.example.com/" />
+    <meta property="og:title" content="Forja Gym Fitness Center" />
+    <meta
+      property="og:description"
+      content="Forja tu cuerpo, forja tu carácter. Proyecto de demostración de una landing para gimnasio."
+    />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&h=630&q=80"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Interior de un gimnasio con zona de musculación"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Forja Gym Fitness Center" />
+    <meta
+      name="twitter:description"
+      content="Forja tu cuerpo, forja tu carácter. Proyecto de demostración."
+    />
+    <meta
+      name="twitter:image"
+      content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&h=630&q=80"
+    />
+
+    <!-- Datos estructurados. Para un negocio local es lo más relevante que se
+         puede añadir: alimenta el panel de conocimiento y el horario que
+         Google muestra directamente en los resultados.
+         OJO: describe un negocio FICTICIO; no publicar con datos reales
+         inventados si alguna vez se usa para un cliente. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ExerciseGym",
+        "name": "Forja Gym Fitness Center",
+        "description": "Gimnasio ficticio creado como demostración de portafolio. Musculación, cardio y entrenamiento funcional.",
+        "url": "https://forja-gym.example.com/",
+        "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Calle 84 #45-120, 2° piso",
+          "addressLocality": "Barranquilla",
+          "addressRegion": "Atlántico",
+          "addressCountry": "CO"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 11.0041,
+          "longitude": -74.807
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "05:00",
+            "closes": "11:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "14:30",
+            "closes": "21:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "06:00",
+            "closes": "12:00"
+          }
+        ],
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Aire acondicionado",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Zona funcional",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Entrenador en piso",
+            "value": true
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+
+    <!-- Preload de la hoja de fuentes: sube su prioridad de fetch para
+         acortar el reflow del H1, que a clamp(3.4rem, 13vw, 11rem) es
+         muy visible cuando entra Big Shoulders Display. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@500;600;700;800;900&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Preload del LCP (imagen del hero) con variantes por ancho: el móvil
+         ya no descarga el raster de 2000px. -->
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80"
+      imagesrcset="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80 800w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80 1400w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=80 2000w"
+      imagesizes="100vw"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

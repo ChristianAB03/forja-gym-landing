@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+/* ============================================================
+   FORJA GYM — Sistema de diseño
+   Dirección: industrial premium / editorial atlético.
+   Negro cálido + cromo + naranja quirúrgico (nunca un lavado).
+   ============================================================ */
+
+@theme {
+  /* --- Superficies: negro cálido, no azulado (imita el interior del gym) --- */
+  --color-ink-950: oklch(0.115 0.004 60);
+  --color-ink-900: oklch(0.145 0.004 60);
+  --color-ink-850: oklch(0.178 0.005 60);
+  --color-ink-800: oklch(0.212 0.006 60);
+  --color-ink-700: oklch(0.268 0.007 60);
+  --color-ink-600: oklch(0.34 0.008 60);
+
+  /* --- Texto --- */
+  --color-chalk: oklch(0.972 0.003 85);
+  --color-steel-300: oklch(0.74 0.006 65);
+  --color-steel-400: oklch(0.605 0.008 65);
+  /* L=0.57 es el mínimo que alcanza 4.56:1 sobre ink-950 (AA texto normal).
+     Con el 0.49 anterior daba 3.25:1 y se usaba justo en las notas pequeñas. */
+  --color-steel-500: oklch(0.57 0.008 65);
+
+  /* --- Acento: naranja de marca --- */
+  --color-flame-300: oklch(0.83 0.13 62);
+  --color-flame-400: oklch(0.775 0.165 55);
+  --color-flame-500: oklch(0.705 0.191 47);
+  --color-flame-600: oklch(0.632 0.198 42);
+  --color-flame-700: oklch(0.548 0.176 40);
+
+  /* --- Tipografía --- */
+  --font-display:
+    "Big Shoulders Display", "Archivo", "Haettenschweiler", "Arial Narrow",
+    sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Movimiento --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-rev: marquee-rev 38s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.6s var(--ease-out-expo) infinite;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-flame-500) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, -3%, 0) scale(1.08);
+  }
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  * {
+    border-color: var(--color-ink-700);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    /* Las animaciones de entrada desplazan elementos en X antes de asentarse.
+       `clip` recorta ese desborde sin crear un contenedor de scroll
+       (a diferencia de `hidden`, que rompería position: sticky). */
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  /* Movimiento reducido: comportamiento intencional, no un apagado global.
+     Un `*` con `!important` mataba TODA animación CSS —incluida la cinta—
+     mientras las de Framer Motion (JS) seguían corriendo, dando la impresión
+     de que el sitio estaba roto. Aquí solo se detienen los bucles decorativos;
+     quedan quietos en su posición inicial, legibles y sin recorte a medias.
+     Las animaciones JS las neutraliza <MotionConfig reducedMotion="user">,
+     que conserva los fundidos de opacidad (los seguros) y anula los
+     desplazamientos y escalados (los que provocan mareo). */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .animate-marquee,
+    .animate-marquee-rev,
+    .animate-drift,
+    .animate-pulse-ring {
+      animation: none;
+    }
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-chalk);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Enlaces: definidos siempre, aunque el diseño aún no los use. */
+  a {
+    color: var(--color-flame-400);
+    text-decoration: none;
+    transition: color 180ms var(--ease-out-expo);
+  }
+  a:hover {
+    color: var(--color-flame-300);
+  }
+
+  ::selection {
+    background: var(--color-flame-500);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flame-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink-950);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-700);
+    border: 3px solid var(--color-ink-950);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-flame-600);
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-steel-500);
+  }
+}
+
+/* ============================================================
+   Utilidades propias
+   ============================================================ */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+/* Etiqueta pequeña con tracking amplio — el "eyebrow" del sistema. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Grano de película: da atmósfera sin recurrir a degradados agresivos. */
+@utility grain {
+  position: relative;
+}
+@utility grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Texto cromado — leído del monograma metálico del logo. */
+@utility text-chrome {
+  background-image: linear-gradient(
+    170deg,
+    #ffffff 0%,
+    #b9bcc2 26%,
+    #6e7278 46%,
+    #eceef1 62%,
+    #8b8f95 82%,
+    #d7dade 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Borde superior de 1px en degradado — separador estructural del sistema. */
+@utility rule-top {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklch, var(--color-flame-500) 45%, transparent),
+      transparent
+    )
+    1;
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+@utility mask-fade-b {
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+
+/* Contenedor de sección estándar */
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2.5rem;
+  }
+}
+@media (min-width: 1280px) {
+  .shell {
+    padding-inline: 3.5rem;
+  }
+}
+
+/* Swiper: neutralizamos su tema para que herede el nuestro */
+.swiper-pagination-bullet {
+  background: var(--color-steel-500) !important;
+  opacity: 1 !important;
+}
+.swiper-pagination-bullet-active {
+  background: var(--color-flame-500) !important;
+  width: 22px !important;
+  border-radius: 99px !important;
+}

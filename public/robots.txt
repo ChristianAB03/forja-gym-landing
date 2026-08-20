@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sustituye el dominio por el real tras desplegar.
+Sitemap: https://forja-gym.example.com/sitemap.xml
