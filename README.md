@@ -28,9 +28,9 @@ contacto.
 
 ![Vista principal de la landing](docs/screenshots/hero.png)
 
-| Diagnóstico corporal                                      | Portal del cliente                                             |
-| --------------------------------------------------------- | ------------------------------------------------------------- |
-| ![Diagnóstico corporal](docs/screenshots/diagnostico.png) | ![Portal del cliente](docs/screenshots/portal-cliente.png)    |
+| Diagnóstico corporal                                      | Portal del cliente                                         |
+| --------------------------------------------------------- | ---------------------------------------------------------- |
+| ![Diagnóstico corporal](docs/screenshots/diagnostico.png) | ![Portal del cliente](docs/screenshots/portal-cliente.png) |
 
 ## Stack
 
