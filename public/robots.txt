@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sustituye el dominio por el real tras desplegar.
-Sitemap: https://forja-gym.example.com/sitemap.xml
+Sitemap: https://forja-gym-landing.vercel.app/sitemap.xml

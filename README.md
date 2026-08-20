@@ -4,7 +4,7 @@ Landing page de una sola vista para un gimnasio, con once pantallas funcionales
 navegables (reservas, pagos, portal de cliente, calculadoras). Construida como
 pieza de portafolio.
 
-**[Ver la demo en vivo](#)** · _(pendiente de desplegar)_
+**[Ver la demo en vivo](https://forja-gym-landing.vercel.app/)**
 
 > **Proyecto de demostración.** Forja Gym Fitness Center es un negocio
 > **ficticio**. Los nombres, testimonios, dirección y datos de contacto son
