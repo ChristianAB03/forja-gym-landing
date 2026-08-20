@@ -26,7 +26,7 @@ contacto.
 
 ## Capturas
 
-![Vista principal de la landing](docs/screenshots/hero.png)
+![Recorrido por la landing](docs/screenshots/scroll.gif)
 
 | Diagnóstico corporal                                      | Portal del cliente                                         |
 | --------------------------------------------------------- | ---------------------------------------------------------- |

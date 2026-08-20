@@ -5,7 +5,6 @@ referencia con estos nombres exactos — úsalos o cambia el README:
 
 | Archivo              | Qué mostrar                                               |
 | -------------------- | --------------------------------------------------------- |
-| `hero.png`           | La vista principal / el hero con el titular.              |
 | `diagnostico.png`    | El diagnóstico corporal con un resultado calculado.       |
 | `portal-cliente.png` | El portal del cliente (pestaña de progreso o asistencia). |
 
