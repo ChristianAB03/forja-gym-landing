@@ -5,21 +5,17 @@ import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { StatusPill } from "@/components/ui/StatusPill";
-import { useModal } from "@/lib/modal-context";
 import { brand, instagramUrl } from "@/data/site";
 
 const links = [
-  { href: "#instalaciones", label: "Instalaciones" },
-  { href: "#planes", label: "Planes" },
   { href: "#horarios", label: "Horarios" },
-  { href: "#equipo", label: "Equipo" },
-  { href: "#herramientas", label: "Herramientas" },
+  { href: "#consulta", label: "Consulta" },
+  { href: "#contacto", label: "Contacto" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { open } = useModal();
 
   const { scrollYProgress } = useScroll({ layoutEffect: false });
   const progress = useSpring(scrollYProgress, {
@@ -76,8 +72,8 @@ export function Navbar() {
 
           <div className="hidden items-center gap-4 lg:flex">
             <StatusPill />
-            <Button size="sm" onClick={() => open("visita")}>
-              Agenda tu visita
+            <Button size="sm" as="a" href="#consulta">
+              Consultar mensualidad
             </Button>
           </div>
 
@@ -140,13 +136,12 @@ export function Navbar() {
             <div className="shell flex flex-col gap-4 py-8">
               <StatusPill className="self-start" />
               <Button
-                onClick={() => {
-                  setMenuOpen(false);
-                  open("visita");
-                }}
+                as="a"
+                href="#consulta"
+                onClick={() => setMenuOpen(false)}
                 className="w-full"
               >
-                Agenda tu visita gratis
+                Consultar mensualidad
               </Button>
               <a
                 href={instagramUrl}

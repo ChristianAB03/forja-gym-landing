@@ -1,12 +1,8 @@
-# Capturas para el README
+# Capturas
 
-Suelta aquí las imágenes y el GIF de la demo. El README principal ya las
-referencia con estos nombres exactos — úsalos o cambia el README:
+Los archivos de esta carpeta (`scroll.gif`, `diagnostico.png` y
+`portal-cliente.png`) son de la **versión anterior** del sitio y muestran
+funciones que ya no existen. El README principal ya no los usa.
 
-| Archivo              | Qué mostrar                                               |
-| -------------------- | --------------------------------------------------------- |
-| `diagnostico.png`    | El diagnóstico corporal con un resultado calculado.       |
-| `portal-cliente.png` | El portal del cliente (pestaña de progreso o asistencia). |
-
-Formato: PNG para estáticas, GIF para el scroll. Manténlas por debajo de
-~10 MB o GitHub las carga lento. No hace falta optimizarlas a mano.
+Están pendientes de sustituir por capturas de la versión desplegada: la página
+pública, la consulta de mensualidad y el panel, **siempre con datos ficticios**.

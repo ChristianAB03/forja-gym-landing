@@ -11,12 +11,17 @@ export function Label({ children, className }) {
   );
 }
 
-export function Field({ label, hint, children, className }) {
+/** `hintId` permite enlazar la ayuda con el control (aria-describedby). */
+export function Field({ label, hint, hintId, children, className }) {
   return (
     <label className={cn("flex flex-col gap-2.5", className)}>
       {label && <Label>{label}</Label>}
       {children}
-      {hint && <span className="text-[0.78rem] text-steel-500">{hint}</span>}
+      {hint && (
+        <span id={hintId} className="text-[0.78rem] text-steel-500">
+          {hint}
+        </span>
+      )}
     </label>
   );
 }

@@ -277,14 +277,3 @@
     padding-inline: 3.5rem;
   }
 }
-
-/* Swiper: neutralizamos su tema para que herede el nuestro */
-.swiper-pagination-bullet {
-  background: var(--color-steel-500) !important;
-  opacity: 1 !important;
-}
-.swiper-pagination-bullet-active {
-  background: var(--color-flame-500) !important;
-  width: 22px !important;
-  border-radius: 99px !important;
-}

@@ -130,9 +130,8 @@ de un sitio en movimiento.
 
 El comportamiento real es intencional en dos capas:
 
-1. **CSS** — solo se detienen los bucles decorativos (`animate-marquee`,
-   `animate-drift`, `animate-pulse-ring`), que quedan quietos en su posición
-   inicial y legibles.
+1. **CSS** — solo se detienen los bucles decorativos (`animate-drift`,
+   `animate-pulse-ring`), que quedan quietos en su posición inicial y legibles.
 2. **JavaScript** — `<MotionConfig reducedMotion="user">` anula desplazamientos
    y escalados (los que provocan mareo) y **conserva los fundidos de opacidad**,
    que son seguros. El CSS por sí solo no alcanza a Framer Motion.
@@ -173,6 +172,5 @@ Lo que este proyecto evita deliberadamente:
 Sin relleno. Cada elemento se gana su sitio. Una sección que se siente vacía es
 un problema de layout, no una falta de contenido.
 
-Todo el contenido editable vive en `src/data/site.js`: horarios, planes, clases,
-entrenadores, testimonios, productos y preguntas frecuentes. Los componentes no
-llevan texto hardcodeado.
+El contenido editable del negocio (marca, contacto, horarios e imágenes) vive en
+`src/data/site.js`.

@@ -10,8 +10,10 @@ export default [
 
   js.configs.recommended,
 
+  // Frontend (React + navegador). El backend tiene su propio bloque más abajo:
+  // no debe heredar globals del navegador ni reglas de React.
   {
-    files: ["**/*.{js,jsx}"],
+    files: ["src/**/*.{js,jsx}"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
@@ -47,10 +49,27 @@ export default [
     },
   },
 
+  // Ayudantes de pruebas: exportan funciones y datos, no componentes, y no se
+  // recargan en caliente (nunca forman parte de la aplicación).
+  {
+    files: ["src/test/**/*.{js,jsx}", "src/**/testing/**/*.{js,jsx}"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
+
   // Archivos de configuración: se ejecutan en Node, no en el navegador.
   {
     files: ["*.config.js", "eslint.config.js"],
     languageOptions: { globals: { ...globals.node } },
+  },
+
+  // Backend (Node + Express, ES modules): globals de Node, sin navegador ni React.
+  {
+    files: ["backend/**/*.js"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "module",
+      globals: { ...globals.node },
+    },
   },
 
   // Debe ir el último: desactiva las reglas que chocan con Prettier.

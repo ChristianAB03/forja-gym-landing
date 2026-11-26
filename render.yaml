@@ -1,0 +1,44 @@
+# Blueprint de Render para la API de Forja Gym (backend/).
+#
+# SOLO plan gratuito. Si al crear el Blueprint Render te pide una tarjeta o un
+# método de pago, CANCELA y crea el servicio a mano (docs/despliegue-backend.md,
+# «Opción A»): no hace falta ninguno. Este archivo también sirve como hoja de
+# referencia de los campos del formulario manual.
+services:
+  - type: web
+    name: forja-gym-api
+    runtime: node
+    # Sin `plan` explícito Render usaría uno de pago: no lo quites.
+    plan: free
+    # Costa este de EE. UU.: la más cercana a Colombia. No se puede cambiar
+    # después de crear el servicio.
+    region: virginia
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # URL pública del frontend en Vercel (CORS). Para probar también desde tu
+      # equipo añade ",http://localhost:5173" (ver docs/despliegue-backend.md).
+      - key: FRONTEND_URL
+        value: https://forja-gym-landing.vercel.app
+      # Secreto: NO se escribe aquí. Render lo pide en su panel al crear el servicio.
+      - key: MONGODB_URI
+        sync: false
+      # Secreto de las sesiones (JWT). Si la variable no existe, Render GENERA un
+      # valor aleatorio (base64, 256 bits) y lo guarda solo en su panel: nunca está
+      # en el repositorio. La documentación de Render NO precisa si ese valor se
+      # conserva en las sincronizaciones posteriores: tras el primer despliegue,
+      # anota que existe en «Environment» y comprueba que no cambia (si cambiara,
+      # se cerrarían las sesiones abiertas, nada más). Si creas el servicio a mano,
+      # genera uno tú (ver backend/.env.example).
+      - key: JWT_SECRET
+        generateValue: true
+      # Duración de la sesión de administrador. Opcional (2h por defecto).
+      - key: JWT_EXPIRES_IN
+        value: "2h"

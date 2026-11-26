@@ -1,0 +1,30 @@
+{
+  "name": "forja-gym-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API REST de Forja Gym (Express + MongoDB): panel de gestión de clientes y mensualidades, autenticación de administradores y consulta pública.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "admin:create": "node scripts/create-admin.js",
+    "test": "node --test --test-timeout=120000",
+    "test:mongo": "node scripts/run-mongo-tests.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jose": "^6.2.18",
+    "mongoose": "^9.13.1"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "^11.4.0"
+  }
+}

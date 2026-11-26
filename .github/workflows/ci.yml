@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Lint y build
+    name: Lint, pruebas y build
     runs-on: ubuntu-latest
 
     steps:
@@ -36,5 +36,39 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # Acceso de administrador del frontend (cliente HTTP, sesión, rutas
+      # privadas, pantalla de acceso) y guardas de configuración (CSP, rewrites…).
+      - name: Pruebas del frontend
+        run: npm test
+
       - name: Build
         run: npm run build
+
+  # El lint y el formato del backend ya los cubre el trabajo anterior (los
+  # comandos de la raíz recorren backend/). Aquí se ejecutan sus pruebas en Node 24,
+  # la misma versión que usa Render (NODE_VERSION en render.yaml), que Vercel
+  # (`engines` del package.json de la raíz) y que .nvmrc.
+  # LIMITACIÓN: las pruebas contra un MongoDB real (`npm run test:mongo`) NO se
+  # ejecutan aquí; hay que correrlas en local.
+  backend:
+    name: Backend (pruebas, Node 24)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Pruebas
+        run: npm test

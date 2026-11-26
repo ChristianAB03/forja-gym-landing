@@ -15,7 +15,7 @@ export function Schedule() {
       <div className="shell flex flex-col gap-16">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader
-            index="04"
+            index="01"
             eyebrow="Horarios"
             title="Dos jornadas, seis días"
             lead="Madrugada y tarde, para que entrenar quepa antes o después del trabajo."

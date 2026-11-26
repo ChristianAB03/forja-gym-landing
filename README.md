@@ -1,186 +1,205 @@
-# Forja Gym — landing para gimnasio
+# Forja Gym — web y gestión de mensualidades (demostración)
 
-Landing page de una sola vista para un gimnasio, con once pantallas funcionales
-navegables (reservas, pagos, portal de cliente, calculadoras). Construida como
-pieza de portafolio.
+Aplicación completa para un gimnasio **ficticio**: página pública, consulta de
+mensualidad sin cuenta y panel privado de administración. Es una pieza de
+portafolio.
 
-**[Ver la demo en vivo](https://forja-gym-landing.vercel.app/)**
+> **Proyecto de demostración.** Forja Gym Fitness Center no existe. La marca, la
+> dirección y el contacto son inventados, no se procesan pagos y no deben
+> cargarse datos de personas reales. Ver [SECURITY.md](SECURITY.md).
 
-> **Proyecto de demostración.** Forja Gym Fitness Center es un negocio
-> **ficticio**. Los nombres, testimonios, dirección y datos de contacto son
-> inventados; los pagos y reservas son maquetas que no procesan nada. Ver
-> [SECURITY.md](SECURITY.md).
+**Demo en vivo:** pendiente. Este código todavía no está desplegado; la dirección
+<https://forja-gym-landing.vercel.app/> muestra aún la versión anterior (solo la
+página de presentación).
 
----
+## Objetivo
 
-## El problema
+Resolver el ciclo básico de un gimnasio de barrio sin servicios de pago:
 
-Un gimnasio de barrio compite con cadenas que tienen presupuesto de marketing.
-Su web suele ser un folleto: horarios, teléfono y poco más. El visitante que
-duda —¿estará lleno a esa hora?, ¿me sabrán guiar si nunca he entrenado?— no
-encuentra respuesta y no vuelve.
+- quien quiere informarse ve horarios y contacto;
+- quien ya es cliente consulta cuándo vence su mensualidad sin crear una cuenta;
+- quien administra registra clientes, cobra mensualidades y las renueva sin
+  perder el historial.
 
-Este proyecto ataca ese hueco: además de presentar el gimnasio, resuelve en la
-propia página las dudas que frenan una inscripción, y convierte al curioso en un
-contacto.
+## Funcionalidades
+
+**Página pública**
+
+- Presentación, horarios con el estado «abierto ahora» en hora de Colombia, y
+  contacto con mapa.
+- Consulta de mensualidad con el documento y los últimos 4 dígitos del teléfono
+  registrado. Muestra lo mínimo: nombre abreviado, estado, vencimiento, días
+  restantes, plan y valor de renovación.
+
+**Panel de administración** (`/admin`)
+
+- Acceso con correo y contraseña; las cuentas se crean solo desde una terminal.
+- Resumen: clientes activos y mensualidades vigentes, por vencer y vencidas.
+- Clientes: alta, búsqueda, filtros, paginación, edición, activar y desactivar.
+- Mensualidades: registrar y renovar con vista previa, e historial completo.
+- No se borra nada: los clientes se desactivan y las mensualidades no se
+  modifican.
+
+**Reglas principales**
+
+| Plan      | Duración           | Valor    |
+| --------- | ------------------ | -------- |
+| Mensual   | 1 mes calendario   | $70.000  |
+| Semestral | 6 meses calendario | $350.000 |
+| Anual     | 12 meses           | $700.000 |
+
+El estado se calcula con la fecha de Bogotá: _vigente_ (más de 5 días), _por
+vencer_ (de 0 a 5) o _vencida_.
 
 ## Capturas
 
-![Recorrido por la landing](docs/screenshots/scroll.gif)
+Pendientes: se harán sobre la versión desplegada y con datos ficticios.
 
-| Diagnóstico corporal                                      | Portal del cliente                                         |
-| --------------------------------------------------------- | ---------------------------------------------------------- |
-| ![Diagnóstico corporal](docs/screenshots/diagnostico.png) | ![Portal del cliente](docs/screenshots/portal-cliente.png) |
+## Tecnologías
 
-## Stack
+| Parte    | Tecnologías                                                            |
+| -------- | ---------------------------------------------------------------------- |
+| Frontend | React 18 · Vite 6 · Tailwind CSS 4 · Framer Motion 11 · React Router 7 |
+| Backend  | Node.js 24 · Express 5 · Mongoose 9 · JWT (`jose`) · bcrypt · Helmet   |
+| Datos    | MongoDB Atlas (clúster gratuito)                                       |
+| Pruebas  | Vitest y Testing Library · `node:test` · MongoDB efímero para pruebas  |
+| Hosting  | Vercel (frontend) y Render (API), ambos en plan gratuito               |
+| CI       | GitHub Actions: formato, lint, pruebas y build                         |
 
-React 18 · Vite 6 · Tailwind CSS 4 · Framer Motion 11 · Swiper 11 · Lucide
-
-Sin router ni backend: una sola vista, todo el contenido centralizado en
-`src/data/site.js`.
-
-```bash
-npm install
-npm run dev          # servidor de desarrollo
-npm run build        # build de producción
-npm run preview      # servir el build
-npm run lint         # ESLint (0 warnings)
-npm run format       # Prettier
-```
-
-Node 20 (ver `.nvmrc`).
-
----
-
-## Decisiones técnicas
-
-### Color en `oklch`, no en hex
-
-Toda la paleta se define en `oklch`. El primer valor es luminosidad perceptual
-real, así que dos tonos con la misma L se _ven_ igual de claros aunque cambie el
-matiz. Eso permite construir una escala coherente en vez de acumular colores
-elegidos a ojo.
-
-Detalle que se nota: la escala de naranja **rota el matiz** de 62 a 40 al
-oscurecer, porque la luz real tira a rojo al apagarse. Oscurecer multiplicando
-un mismo valor da un resultado plástico.
-
-El fondo usa matiz 60 (cálido) en vez de un negro azulado, para imitar la
-iluminación de tungsteno de un gimnasio. Un negro frío lee como interfaz de
-software, no como un espacio físico.
-
-Todo está documentado en [`docs/design-system.md`](docs/design-system.md).
-
-### Tokens en `@theme` (Tailwind v4)
-
-Sin `tailwind.config.js`: la configuración vive en CSS dentro de `@theme`, en
-`src/index.css`. Cambiar un token repinta el sitio entero.
-
-### Carga inicial ≈ 128 KB gzip
-
-- Las once pantallas funcionales (11 KB) se cargan en un chunk aparte y solo
-  tras la primera interacción, con precarga en `requestIdleCallback` para que el
-  primer clic abra al instante.
-- Swiper (30 KB) no entra en el arranque: la sección de testimonios se monta al
-  primer scroll.
-- `manualChunks` separa React, Framer Motion y Swiper para que se cacheen entre
-  despliegues.
-
-### Horario en vivo con la zona horaria correcta
-
-`useSchedule` calcula si el gimnasio está abierto **en hora de Colombia**
-(`America/Bogota`) mediante `Intl.DateTimeFormat`, no con la del visitante. Un
-usuario en España ve el estado real del local, no uno desplazado seis horas.
-
-De ahí salen la píldora "abierto ahora · cierra a las 9:00 PM" y el indicador de
-aforo, que responde a la pregunta que más frena a quien no se ha inscrito.
-
-### `prefers-reduced-motion` de verdad
-
-El atajo habitual —`*` con `animation-duration: 0.01ms !important`— **rompía el
-sitio**: congelaba las animaciones CSS mientras las de Framer Motion, que son
-JavaScript, seguían corriendo. Resultado: la cinta parada en medio de una página
-en movimiento.
-
-La solución correcta trabaja en dos capas: el CSS detiene solo los bucles
-decorativos, y `<MotionConfig reducedMotion="user">` anula desplazamientos y
-escalados pero conserva los fundidos de opacidad, que son seguros.
-
-### Rendimiento del scroll
-
-El parallax del hero anima solo `translateY`. La versión inicial también animaba
-`scale` sobre un raster a pantalla completa, lo que obliga a re-rasterizar la
-imagen en cada frame. El desplazamiento se compone en GPU y da la misma
-sensación de profundidad.
-
-Las imágenes entran con un fundido de opacidad. Antes animaban `filter: blur`,
-de lo más caro que se le puede pedir a un navegador con 23 imágenes en la página.
-
-### Accesibilidad
-
-- Contraste verificado: todos los tokens de texto alcanzan AA sobre el fondo
-  (`steel-500` se subió de L 0.49 a 0.57 para pasar de 3.25:1 a 4.56:1).
-- Modales con `aria-modal`, foco atrapado, cierre con `Escape`, restauración del
-  foco al elemento que los abrió y bloqueo del scroll de fondo.
-- Skip-link al contenido principal.
-- Objetivos táctiles de 44px y texto de 14–16px con interlineado 1.55–1.7.
-
----
-
-## Estructura
+## Arquitectura
 
 ```
-src/
-  data/site.js              Todo el contenido editable
-  lib/       utils, contexto de modales, variantes de motion
-  hooks/     useSchedule (abierto ahora), useAvailableDays
-  components/
-    ui/        Primitivas del sistema de diseño
-    layout/    Navbar, Footer, banner de demo, dock flotante
-    sections/  Las 15 secciones de la página
-    features/  Las 11 pantallas funcionales (chunk diferido)
-docs/design-system.md       Tokens, tipografía, motion, anti-patrones
+Navegador ──▶ Vercel: página pública (index.html) y panel (admin.html)
+    │
+    └── HTTPS + CORS ──▶ Render: API Express ── TLS ──▶ MongoDB Atlas
+                          /api/health
+                          /api/public/…   sin sesión, solo lectura
+                          /api/auth/…     inicio de sesión
+                          /api/admin/…    sesión de administrador
 ```
 
----
+- El panel es una **segunda página**: la web pública no descarga su código.
+- Las reglas de dinero, fechas y estados viven **solo en el backend**.
+- Tres colecciones: `clientes`, `mensualidades` y `administradores`.
 
-## Pantallas funcionales
+```
+src/              Frontend: página pública y, en src/admin/, el panel
+backend/src/      API: rutas → controladores → servicios → repositorios → modelos
+backend/scripts/  Alta de administradores y pruebas contra MongoDB
+docs/             Documentación técnica
+```
 
-Reserva de visita · Clase de prueba · Inscripción · Pagos (Nequi, Daviplata, PSE,
-tarjeta) · Portal del cliente · Reserva de entrenador · Tienda · Congelar
-membresía · Referidos · Diagnóstico corporal · Rutina en 60 segundos
+## Instalación local
 
-Dos merecen mención porque no son formularios:
+Necesitas **Node.js 24** (ver `.nvmrc`) y una base de datos MongoDB (un clúster
+gratuito de Atlas sirve; ver la [guía](docs/despliegue-backend.md#parte-1--mongodb-atlas)).
+Los comandos son de PowerShell.
 
-**Diagnóstico corporal.** Fórmulas puras, sin IA ni llamadas de red: IMC,
-metabolismo basal por Mifflin-St Jeor, gasto diario según factor de actividad,
-objetivo calórico y proteína. Termina recomendando un plan concreto, que es lo
-que convierte una calculadora en un captador de clientes.
+**1. API**
 
-**Rutina en 60 segundos.** Cuatro preguntas y sale una rutina semanal. Es un
-selector de plantillas —tabla de repartos por días, banco de ejercicios por
-patrón y estilo, prescripción de series y reps por objetivo—, no un generador
-inteligente, y el código lo dice explícitamente.
+```powershell
+cd backend
+npm ci
+Copy-Item .env.example .env
+```
 
----
+En `backend/.env` pon tu `MONGODB_URI` y un `JWT_SECRET` aleatorio, que puedes
+generar así:
 
-## Contenido y créditos
+```powershell
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+```
 
-- **Marca, equipo y testimonios: ficticios.** Los nombres de entrenadores y las
-  reseñas están inventados para la demostración.
-- **Fotografías: [Unsplash](https://unsplash.com/license)**, servidas por enlace
-  directo con `auto=format` (el CDN entrega AVIF o WebP según el navegador). No
-  se redistribuyen en el repositorio.
+Crea el primer administrador (la contraseña se escribe en la terminal, oculta) y
+arranca:
+
+```powershell
+npm run admin:create
+```
+
+```powershell
+npm run dev
+```
+
+**2. Frontend**, en otra terminal y desde la raíz:
+
+```powershell
+npm ci
+Copy-Item .env.example .env
+```
+
+```powershell
+npm run dev
+```
+
+La web queda en <http://localhost:5173> y el panel en
+<http://localhost:5173/admin>.
+
+## Variables de entorno
+
+- **Frontend:** `VITE_API_URL`, la dirección de la API. Toda variable `VITE_` es
+  **pública**: nunca pongas secretos en ellas. Plantilla: [`.env.example`](.env.example).
+- **Backend:** `NODE_ENV`, `MONGODB_URI`, `FRONTEND_URL` y `JWT_SECRET` son
+  obligatorias. Tabla completa en
+  [`backend/README.md`](backend/README.md#variables-de-entorno) y plantilla en
+  [`backend/.env.example`](backend/.env.example).
+
+Los archivos `.env` están ignorados por Git.
+
+## Scripts y pruebas
+
+| Dónde     | Comando                | Qué hace                                                                       |
+| --------- | ---------------------- | ------------------------------------------------------------------------------ |
+| Raíz      | `npm run dev`          | Frontend en desarrollo                                                         |
+| Raíz      | `npm run build`        | Build de producción                                                            |
+| Raíz      | `npm test`             | Pruebas del frontend                                                           |
+| Raíz      | `npm run lint`         | ESLint de frontend y backend                                                   |
+| Raíz      | `npm run format:check` | Prettier                                                                       |
+| `backend` | `npm test`             | Pruebas sin MongoDB                                                            |
+| `backend` | `npm run test:mongo`   | Pruebas contra un MongoDB real y efímero (la primera vez descarga unos 780 MB) |
+
+## Despliegue
+
+Paso a paso, con planes gratuitos: [`docs/despliegue-backend.md`](docs/despliegue-backend.md).
+
+## Limitaciones conocidas
+
+- La consulta pública usa dos datos que **no prueban identidad**; sin teléfono
+  registrado no se puede consultar.
+- Los contadores del límite de solicitudes viven en memoria y se reinician con el
+  servicio.
+- Al recargar el panel hay que volver a iniciar sesión (el token solo está en
+  memoria).
+- No hay pantalla para gestionar administradores, ni forma de anular una
+  mensualidad registrada.
+- Render suspende el servicio tras 15 minutos sin tráfico: la primera petición
+  tarda cerca de un minuto.
+- Atlas pausa un clúster gratuito tras 30 días sin conexiones y hay que
+  reanudarlo a mano.
+- No hay pagos en línea.
+- La integración continua **no ejecuta las pruebas contra MongoDB**
+  (`npm run test:mongo`): hay que ejecutarlas en local antes de publicar cambios
+  del backend.
+
+## Documentación
+
+- [API y backend](backend/README.md)
+- [Modelo de datos y reglas](docs/modelo-de-datos.md)
+- [Autenticación](docs/autenticacion.md)
+- [Panel de administración](docs/panel-administrativo.md)
+- [Consulta pública](docs/consulta-publica.md)
+- [Despliegue](docs/despliegue-backend.md)
+- [Sistema de diseño](docs/design-system.md)
+- [Seguridad](SECURITY.md)
+
+## Contenido, créditos y licencia
+
+- **Marca y datos de contacto:** ficticios.
+- **Fotografías:** [Unsplash](https://unsplash.com/license), por enlace directo.
 - **Tipografías:** [Archivo](https://fonts.google.com/specimen/Archivo) y
-  [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display),
-  bajo SIL Open Font License.
+  [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display)
+  (SIL Open Font License).
 - **Iconos:** [Lucide](https://lucide.dev) (ISC).
-- **Dos componentes** provienen de [21st.dev](https://21st.dev), adaptados a
-  JavaScript y a la paleta del proyecto (indicado en el encabezado de cada
-  archivo): `ui/ImageComparison.jsx` (de @ibelick / motion-primitives) y
-  `ui/SpotlightCard.jsx` (de @berkcangumusisik).
+- **Mapa:** [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
-## Licencia
-
-Código bajo [MIT](LICENSE). El contenido visual tiene sus propias licencias, ver
-arriba y el aviso al final de `LICENSE`.
+Código bajo [MIT](LICENSE). El contenido visual tiene sus propias licencias.

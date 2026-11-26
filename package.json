@@ -1,13 +1,18 @@
 {
-  "name": "central-gym-fitness-center",
+  "name": "forja-gym",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Landing page de demostración — Central Gym Fitness Center, Sabanagrande, Atlántico",
+  "description": "Forja Gym (demo de portafolio): página pública, consulta de mensualidad y panel de administración de un gimnasio ficticio",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --host",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -19,12 +24,15 @@
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "swiper": "^11.2.1",
+    "react-router-dom": "^7.18.7",
     "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@tailwindcss/vite": "^4.1.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
     "@vitejs/plugin-react": "^4.3.4",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
@@ -32,8 +40,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.4",
     "globals": "^17.11.0",
+    "jsdom": "^26.1.0",
     "prettier": "^3.9.6",
     "tailwindcss": "^4.1.0",
-    "vite": "^6.0.7"
+    "vite": "^6.0.7",
+    "vitest": "^4.1.12"
   }
 }

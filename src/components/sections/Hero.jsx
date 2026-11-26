@@ -1,10 +1,9 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, MapPin, Play } from "lucide-react";
+import { ArrowDown, MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { Media } from "@/components/ui/Media";
-import { useModal } from "@/lib/modal-context";
 import { brand, media } from "@/data/site";
 
 const line = {
@@ -17,7 +16,6 @@ const line = {
 
 export function Hero() {
   const ref = useRef(null);
-  const { open } = useModal();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -135,18 +133,18 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.74, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col gap-3 sm:flex-row sm:items-center"
           >
-            <Button size="lg" onClick={() => open("visita")}>
-              Agenda tu visita gratis
+            <Button size="lg" as="a" href="#consulta">
+              <Search size={15} />
+              Consultar mi mensualidad
             </Button>
-            <Button size="lg" variant="ghost" as="a" href="#instalaciones">
-              <Play size={14} className="text-flame-500" />
-              Ver instalaciones
+            <Button size="lg" variant="ghost" as="a" href="#contacto">
+              Contacto
             </Button>
           </motion.div>
         </div>
 
         <motion.a
-          href="#cifras"
+          href="#horarios"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.8 }}
