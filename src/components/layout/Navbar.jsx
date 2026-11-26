@@ -40,63 +40,71 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-[100] transition-all duration-500 ease-out-expo",
-          scrolled
-            ? "border-b border-ink-800 bg-ink-950/88 backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent"
-        )}
-      >
-        <div className="shell flex items-center justify-between gap-8 py-4">
-          <a
-            href="#inicio"
-            aria-label={`${brand.name} — inicio`}
-            className="shrink-0"
-          >
-            <Logo />
-          </a>
+      {/* Contenedor pegajoso y sin altura: la cabecera empieza DEBAJO del aviso de
+          demostración (sin taparlo), se queda arriba en cuanto el aviso sale de la
+          pantalla y no ocupa sitio, así que sigue flotando sobre la imagen. Sin
+          aviso, arranca arriba del todo. No hace falta medir su altura. */}
+      <div className="sticky top-0 z-[100] h-0">
+        <header
+          className={cn(
+            "absolute inset-x-0 top-0 transition-all duration-500 ease-out-expo",
+            scrolled
+              ? "border-b border-ink-800 bg-ink-950/88 backdrop-blur-xl"
+              : "border-b border-transparent bg-transparent"
+          )}
+        >
+          <div className="shell flex items-center justify-between gap-8 py-4">
+            <a
+              href="#inicio"
+              aria-label={`${brand.name} — inicio`}
+              className="shrink-0"
+            >
+              <Logo />
+            </a>
 
-          <nav className="hidden items-center gap-9 lg:flex">
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="group relative py-1 text-[0.82rem] font-500 text-steel-300 transition-colors hover:text-chalk"
-              >
-                {l.label}
-                <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-flame-500 transition-all duration-400 ease-out-expo group-hover:w-full" />
-              </a>
-            ))}
-          </nav>
+            <nav className="hidden items-center gap-9 lg:flex">
+              {links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="group relative py-1 text-[0.82rem] font-500 text-steel-300 transition-colors hover:text-chalk"
+                >
+                  {l.label}
+                  <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-flame-500 transition-all duration-400 ease-out-expo group-hover:w-full" />
+                </a>
+              ))}
+            </nav>
 
-          <div className="hidden items-center gap-4 lg:flex">
-            <StatusPill />
-            <Button size="sm" as="a" href="#consulta">
-              Consultar mensualidad
-            </Button>
+            <div className="hidden items-center gap-4 lg:flex">
+              <StatusPill />
+              <Button size="sm" as="a" href="#consulta">
+                Consultar mensualidad
+              </Button>
+            </div>
+
+            <button
+              onClick={() => setMenuOpen(true)}
+              aria-label="Abrir menú"
+              className="grid h-11 w-11 place-items-center border border-ink-700 text-chalk transition-colors hover:border-flame-500 lg:hidden"
+            >
+              <Menu size={18} />
+            </button>
           </div>
 
-          <button
-            onClick={() => setMenuOpen(true)}
-            aria-label="Abrir menú"
-            className="grid h-11 w-11 place-items-center border border-ink-700 text-chalk transition-colors hover:border-flame-500 lg:hidden"
-          >
-            <Menu size={18} />
-          </button>
-        </div>
-
-        <motion.div
-          style={{ scaleX: progress }}
-          className="h-px origin-left bg-flame-500"
-        />
-      </header>
+          <motion.div
+            style={{ scaleX: progress }}
+            className="h-px origin-left bg-flame-500"
+          />
+        </header>
+      </div>
 
       <AnimatePresence>
         {menuOpen && (
           <motion.div
             key="menu-movil"
-            className="fixed inset-0 z-[110] flex flex-col bg-ink-950 lg:hidden"
+            /* Por encima del aviso (z-130): el menú a pantalla completa lo cubre
+               entero, incluido su botón de cerrar. */
+            className="fixed inset-0 z-[140] flex flex-col bg-ink-950 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
